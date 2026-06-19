@@ -1,0 +1,48 @@
+================================================================================
+ERGONOMIC SPECIFICATIONS
+Model: Sylphy C68 Series High-Back Task Chair
+Document No.: ES-C68-2024-01 Rev.2
+Date: March 15, 2024
+================================================================================
+
+1. SEAT SPECIFICATIONS
+
+The seat pan is designed with a waterfall front edge to reduce pressure on the
+back of the thighs, promoting healthy blood circulation during extended sitting
+periods. The seat height is adjustable from 420mm to 520mm (measured from floor
+to the top of the seat cushion, unloaded), accommodating the 5th to 95th
+percentile of the Japanese adult population.
+
+Seat dimensions: width 460mm, depth 410-460mm (adjustable via seat slide
+mechanism). The molded urethane foam cushion has a density of 50 kg/m3 with a
+hardness of 196N (25% ILD per JIS K 6400-2).
+
+2. BACKREST AND LUMBAR SUPPORT
+
+The high-back design extends to 620mm above the seat reference point, providing
+full upper back and shoulder support. The backrest features a mesh upholstery
+(polyester elastomer) with a tensile strength of 350N/50mm (warp direction)
+per JIS L 1096.
+
+The integrated lumbar support is height-adjustable over a 60mm range and
+provides 20mm of depth adjustment. The lumbar pad automatically conforms to
+the user's spinal curvature through a flexible polymer plate mechanism.
+
+3. RECLINE MECHANISM
+
+The synchronous tilt mechanism maintains a 2:1 ratio between seat and backrest
+angles. The backrest recline range is 23 degrees from the upright position,
+with five lockable positions at approximately 4.6-degree intervals.
+
+Recline tension is adjustable via a rotary dial located beneath the seat,
+calibrated for users weighing between 45kg and 110kg. Maximum backrest load
+capacity is 1,200N per BIFMA X5.1-2017 Section 5.4.
+
+4. COMPLIANCE
+
+This product complies with JIS S 1032:2018 (Office chairs), BIFMA X5.1-2017
+(General-Purpose Office Chairs), and EN 1335-1:2020 (Office work chairs).
+Formaldehyde emission is rated F**** per JIS A 1460.
+
+================================================================================
+END OF DOCUMENT

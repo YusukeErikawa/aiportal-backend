@@ -1,0 +1,59 @@
+
+## 環境固有のスクリプト
+
+slides スキルには以下の追加スクリプトがあります:
+
+- `scripts/generate_template_pptx.py`: **オカムラ公式テンプレート** に構造化スライド内容を流し込んで PPTX を生成します。
+  オカムラのプレゼン資料を作成する場合は、こちらを最優先で使用してください。
+  使い方: `run_skill_script(skill="slides", script="scripts/generate_template_pptx.py", args={"slides_json": "<JSON文字列>"})`
+  戻り値（JSON）: `{"success": true, "path": "/path/to/output.pptx", "size": N, "title": "..."}`
+
+  slides_json は以下の形式の JSON 文字列です（type で使用テンプレートが決まります）:
+  ```json
+  {
+    "title": "プレゼン全体のタイトル",
+    "slides": [
+      {"type": "cover",   "title": "表紙タイトル", "date": "2026年6月5日", "branch": "支店・部署名", "presenter": "発表者名"},
+      {"type": "section", "title": "中扉（章扉）タイトル"},
+      {"type": "content", "title": "スライドタイトル", "body": ["箇条書き1", "箇条書き2", {"text": "サブ項目", "level": 1}], "headline": "右下の見出し（任意）"},
+      {"type": "content", "title": "図解スライド", "diagram": {"nodes": ["ヒアリング", "提案", "導入"], "direction": "horizontal"}},
+      {"type": "content", "title": "表スライド", "table": {"headers": ["項目", "現状", "導入後"], "rows": [["稼働率", "60%", "85%"]]}},
+      {"type": "closing"}
+    ]
+  }
+  ```
+  - type の対応: `cover`=表紙 / `section`=中扉 / `content`=本文 / `closing`=最終ページ
+  - 構成は「cover を先頭に1枚 → 章ごとに section → 内容を content（複数可）→ 末尾に closing 1枚」を基本とする。
+  - content はタイトル以外（本文テキスト＋図解）を**すべて PptxGenJS で描画**する（本文プレースホルダは廃止。タイトル下〜フッタ上のほぼ全幅 R が使える）。
+    - **`diagram_js`（content では原則これを使う）**: PptxGenJS のコード文字列。本文テキストも図解もこの中で描く。描いた図形はテンプレ本文へ移植される。
+      スコープ: `s`(スライド) / `R`(領域 {x,y,w,h} インチ・必ず内側に収める・**広々使う**) / `PALETTE`(任意) / `helpers`(autoFontSize/calcTextBox/addCardRow/addThreeLevelTree/safeOuterShadow/warnIfSlideElementsOutOfBounds 等) / `FONT` / `pptx`
+      - **最優先で「図解ビルダー・キット」を使う**: `helpers.kitCards/kitKpi/kitProcess/kitTimeline/kitMatrix/kitPyramid/kitCycle/kitHub/kitCompare/kitStatBar` を `helpers.kitXxx(s, R, data, opts)` の形で呼ぶだけで、コンパクト・高密度・プロ配色・自動フィットの図解が描ける。例: `helpers.kitCards(s, R, [{title:'可変性',desc:'...',points:['...','...']}, ...], {})`。
+      - **diagram_js を書く前に必ず `read_skill_resource(skill="slides", resource="references/diagram-patterns.md")` を読む**こと（各キットの data の形・内容→パターン対応・デザイン規約がある）。**内容に最も合うパターンを選び、デッキ全体で種類を多様化**する。本文テキスト＋図解は R を分割して複数キットを呼ぶ。
+      - デザイン規約の要点（最重要＝**スカスカ厳禁**）: 図形を領域いっぱいに引き伸ばして中を空白にしない。中身に合わせコンパクトにし、余白が余るならサブ箇条書き・小指標・補足で**情報密度を上げる**。見出し16〜20pt/本文11〜14pt、autoFontSize は maxFontSize 必須、淡塗り＋濃文字、グラデ禁止、箇条書きの羅列で終わらせず図解化。
+      - 図形名は文字列（'rect'/'roundRect'/'chevron'/'rightArrow'/'ellipse'/'line'/'triangle'/'trapezoid'）。`pptx.shapes.X`/`pptx.ShapeType.X` は禁止。
+      - **【重要】図形は中身に合わせたコンパクトな高さに**し、領域いっぱいに引き伸ばして中を空白にしない。余白が余るなら詳細（サブ箇条書き・小指標・補足）で密度を上げるか、グループを縦中央へ寄せる。
+    - **`chart`（棒/円/折れ線グラフ）**: 数値データがあるスライドは積極的にグラフ化する。グラフは diagram_js では描けない（移植不可）ので、スライドJSONの **`chart` フィールド**で指定する（ネイティブ描画・編集可能）。
+      例: `{"type":"content","title":"効果の推移","chart":{"type":"bar","categories":["4月","6月","9月"],"series":[{"name":"稼働率","values":[60,72,85]}]},"body":["継続的に改善。"]}`（type は bar/column/line/area/pie/doughnut/stacked/barh）。`body` 併記で本文＋グラフを自動配置。
+    - `body`/`table`/`diagram`（構造化指定。`diagram_js` を書かない場合のフォールバック。内部で PptxGenJS 描画される）:
+      - `body`: 箇条書き（文字列 or `{"text","level"}` の配列） / `table`: `{"headers":[...],"rows":[[...]]}` / `diagram`: `{"type":"process|tree|cards",...}`
+  - **配色は任せる（自由でよい）**。ただし配色原則（アクセント1色＋ニュートラル、色数3〜4まで、コントラスト4.5:1以上、グラデ禁止）に従う。`PALETTE`（テンプレ色）を使ってもよい。
+  - 不明なフィールド（date/branch/presenter/headline 等）は省略してよい（空欄になる）。
+  - 上記で表現できない凝ったデッキ全体の自由作成が必要な場合のみ `scripts/generate_pptx.py`（PptxGenJS）を使う。
+
+- `scripts/generate_pptx.py`: PptxGenJS の JavaScript コードから PPTX ファイルを生成します（テンプレートに依らない自由なデッキ作成用）。
+  使い方: `run_skill_script(skill="slides", script="scripts/generate_pptx.py", args={"js_code": "<完全なJavaScriptコード>"})`
+  戻り値（JSON）: `{"success": true, "path": "/path/to/output.pptx", "size": N}`
+  JS コードは `require("pptxgenjs")` と `require("./helpers")` を使用してください。
+
+### JS コード生成時の制約（守らないとサニタイズで弾かれます）
+
+- `process.exit(...)` を **絶対に書かない**。エラーハンドラは `main().catch(err => console.error(err))` の形で終わらせること
+- `require('fs')` / `require('child_process')` / `require('http')` 等のシステムモジュールは使用禁止
+- `eval(...)` / `new Function(...)` / `fetch(...)` / 動的 `import(...)` も禁止
+- `require()` で使えるのは `'pptxgenjs'` と `'./helpers'` のみ
+- 最後に必ず `await pres.writeFile({ fileName: process.env.OUTPUT_PATH || 'output.pptx' });` を呼ぶこと
+  （出力先は実行ランナーが `OUTPUT_PATH` へ強制上書きするため fileName の値自体は何でもよいが、
+  `writeFile` の呼び出し自体が無いと出力ファイルが生成されずエラーになる）
+
+email-review スキルにはメール添削のガイドラインがあります:
+- メール添削タスクでは `load_skill("email-review")` で添削ルール・出力形式を取得し、それに従って添削してください。

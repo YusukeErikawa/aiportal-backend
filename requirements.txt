@@ -1,0 +1,31 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+openai>=1.50.0
+python-dotenv>=1.0.0
+python-multipart>=0.0.9
+pydantic>=2.10.0
+pydantic-settings>=2.6.0
+python-pptx>=1.0.0
+pypdf>=5.0.0
+python-docx>=1.1.0
+extract-msg>=0.48.0
+pyyaml>=6.0
+agent-framework>=1.0.0rc5
+# Google Gemini API（画像生成 - NanoBanana）
+google-genai>=0.3.0
+# for slides skill verification (requires LibreOffice)
+Pillow>=10.0.0
+openpyxl>=3.1.0
+numpy>=1.24.0
+pdf2image>=1.16.0
+# Web調査（企業HP スクレイピング・法人番号API）
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+# Oracle DB（チャット履歴・エージェント定義の永続化。Thinモード=Oracle Client不要）
+# ※本番VMへの反映時は手動 pip install が必要
+oracledb>=4.0.0
+# ファイル取り込み共通処理（任意依存。未導入でもフォールバックで動作）
+# tiktoken: トークン見積り（無ければ文字数ベースに自動フォールバック）
+# markitdown: 未対応形式のテキスト化フォールバック
+tiktoken>=0.7.0
+markitdown>=0.0.1a2

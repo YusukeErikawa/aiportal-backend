@@ -1,0 +1,4 @@
+# 機能プロンプト（<機能>.md）は LLM 入力に直結するため改行を LF 固定にする。
+# core.autocrlf=true の環境で checkout しても CRLF 化させない
+# （load_prompt 側でも CRLF 正規化しているが、発生源をここで断つ）。
+*.md text eol=lf

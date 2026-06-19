@@ -1,0 +1,77 @@
+{
+  "/": [
+    "get"
+  ],
+  "/api/agents": [
+    "get"
+  ],
+  "/api/agents/{agent_type}": [
+    "get"
+  ],
+  "/api/chat": [
+    "post"
+  ],
+  "/api/chat/stream": [
+    "post"
+  ],
+  "/api/chat/with-file": [
+    "post"
+  ],
+  "/api/chatrooms": [
+    "get"
+  ],
+  "/api/chatrooms/{room_id}/delete": [
+    "patch"
+  ],
+  "/api/chatrooms/{room_id}/pin": [
+    "patch"
+  ],
+  "/api/chatrooms/{room_id}/title": [
+    "patch"
+  ],
+  "/api/excel/download/{excel_id}": [
+    "get"
+  ],
+  "/api/image/color-change": [
+    "post"
+  ],
+  "/api/image/download/{image_id}": [
+    "get"
+  ],
+  "/api/image/process": [
+    "post"
+  ],
+  "/api/image/{image_id}": [
+    "get"
+  ],
+  "/api/messages": [
+    "get"
+  ],
+  "/api/presentation/download/{presentation_id}": [
+    "get"
+  ],
+  "/api/presentation/generate": [
+    "post"
+  ],
+  "/api/proposal/artifacts/{excel_id}/facts": [
+    "get"
+  ],
+  "/api/proposal/artifacts/{excel_id}/review": [
+    "get"
+  ],
+  "/api/proposal/artifacts/{excel_id}/sheet_output": [
+    "get"
+  ],
+  "/api/proposal/generate-excel": [
+    "post"
+  ],
+  "/api/research/analyze": [
+    "post"
+  ],
+  "/api/research/companies": [
+    "get"
+  ],
+  "/api/research/gather": [
+    "post"
+  ]
+}
